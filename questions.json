@@ -1,0 +1,16 @@
+{
+  "questions": [
+    { "id": "q1", "axis": "EI", "order": 1, "text": "새터나 OT에서 처음 보는 동기들이랑도 금방 친해져서 어울려 논다", "positivePole": "E" },
+    { "id": "q2", "axis": "SN", "order": 2, "text": "수강신청 전쟁에서 살아남으려고, 강의계획서까지 미리 다 뽑아 읽고 시간표를 짠다", "positivePole": "S" },
+    { "id": "q3", "axis": "TF", "order": 3, "text": "팀플에서 의견이 갈리면, 감정보다 \"어떤 방향이 점수가 더 잘 나올지\"부터 따지게 된다", "positivePole": "T" },
+    { "id": "q4", "axis": "JP", "order": 4, "text": "시험 기간이 다가오면, 과목별 공부 계획표부터 미리 짜놓고 시작한다", "positivePole": "J" },
+    { "id": "q5", "axis": "EI", "order": 5, "text": "팀플 단톡방이 시끌시끌해도, 굳이 안 끼어들어도 딱히 서운하지 않다", "positivePole": "I" },
+    { "id": "q6", "axis": "SN", "order": 6, "text": "전공 수업을 듣다가도, 이게 나중에 어디에 쓰일지 큰 그림이 먼저 궁금해진다", "positivePole": "N" },
+    { "id": "q7", "axis": "TF", "order": 7, "text": "팀플 카톡방에서 누가 답장이 늦으면, 나한테 화났나 싶어서 계속 눈치를 보게 된다", "positivePole": "F" },
+    { "id": "q8", "axis": "JP", "order": 8, "text": "동기랑 약속 잡을 때 정확한 시간보다 \"수업 끝나고 보자\" 정도로 넉넉하게 잡는 게 편하다", "positivePole": "P" },
+    { "id": "q9", "axis": "EI", "order": 9, "text": "스터디카페나 도서관에서 아는 얼굴을 보면, 굳이 인사하고 옆자리에 앉는 편이다", "positivePole": "E" },
+    { "id": "q10", "axis": "SN", "order": 10, "text": "학식이냐 배달이냐 고민될 때, 리뷰랑 가격을 하나하나 비교해보고 정확하게 정한다", "positivePole": "S" },
+    { "id": "q11", "axis": "TF", "order": 11, "text": "조모임 팀원이 실수를 하면, 위로보다 어떻게 고칠지부터 얘기하게 된다", "positivePole": "T" },
+    { "id": "q12", "axis": "JP", "order": 12, "text": "과제는 마감 며칠 전에 미리 끝내놔야 마음이 편하다", "positivePole": "J" }
+  ]
+}

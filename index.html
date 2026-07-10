@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>하루MBTI — 12문항으로 알아보는 진짜 나</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- 화면 1. 인트로 -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-illustration" aria-hidden="true">🎓✨🧩</div>
+    <p class="badge">약 2분 소요</p>
+    <h1 class="catchcopy">12개 질문으로<br>알아보는 진짜 나</h1>
+    <p class="subcopy">대학생 일상 속 순간들로 만든 12문항, 3분이면 내 MBTI를 확인할 수 있어요.</p>
+    <button id="btn-start" class="btn-primary">테스트 시작하기</button>
+    <div class="intro-links">
+      <button id="btn-goto-stats" class="link-btn">통계 보기</button>
+      <span class="dot">·</span>
+      <button id="btn-goto-types" class="link-btn">유형 목록 보기</button>
+    </div>
+  </section>
+
+  <!-- 화면 2. 질문 진행 -->
+  <section id="screen-test" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <span id="progress-label" class="progress-label">1/12</span>
+    </div>
+    <button id="btn-prev" class="btn-prev" aria-label="이전 문항">← 이전</button>
+    <div class="question-card">
+      <p id="question-text" class="question-text"></p>
+      <div id="options" class="options"></div>
+    </div>
+  </section>
+
+  <!-- 화면 3. 로딩 전환 -->
+  <section id="screen-loading" class="screen">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <p class="loading-text">당신의 유형을 분석하고 있어요...</p>
+  </section>
+
+  <!-- 화면 4. 결과 -->
+  <section id="screen-result" class="screen">
+    <div id="result-capture" class="result-card">
+      <div class="card-header">
+        <span class="card-brand">HARU MBTI CERTIFICATE</span>
+        <span id="card-issue-no" class="card-mono"></span>
+      </div>
+      <div class="card-stamp-row">
+        <div class="card-code-block">
+          <span id="result-code" class="result-code"></span>
+          <span id="result-nickname" class="result-nickname"></span>
+        </div>
+        <div id="card-stamp" class="card-stamp"></div>
+      </div>
+      <p id="result-summary" class="result-summary"></p>
+      <div class="card-cut-line" aria-hidden="true"></div>
+      <div class="grade-section">
+        <div class="grade-col">
+          <h3>강점 과목</h3>
+          <ul id="result-strengths"></ul>
+        </div>
+        <div class="grade-col">
+          <h3>보완 과목</h3>
+          <ul id="result-weaknesses"></ul>
+        </div>
+      </div>
+      <div class="grade-col careers-col">
+        <h3>추천 진로</h3>
+        <div id="result-careers" class="career-tags"></div>
+      </div>
+      <div class="card-footer">
+        <span id="card-issue-date" class="card-mono"></span>
+        <span id="card-barcode" class="card-barcode" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p id="result-percent" class="result-percent"></p>
+
+    <div id="jobs-section" class="jobs-section">
+      <h3 class="jobs-heading">이 유형에게 어울리는 채용공고</h3>
+      <div id="jobs-list" class="jobs-list"></div>
+      <p id="jobs-empty" class="jobs-empty"></p>
+      <p id="jobs-source" class="jobs-source">채용정보 제공: 사람인</p>
+    </div>
+
+    <div class="share-group">
+      <button id="btn-save-image" class="btn-secondary">이미지 저장</button>
+      <button id="btn-copy-link" class="btn-secondary">링크 복사</button>
+      <button id="btn-native-share" class="btn-secondary">공유하기</button>
+    </div>
+
+    <button id="btn-retry" class="btn-primary">다시 테스트하기</button>
+    <button id="btn-view-stats" class="link-btn stats-link">다른 사람들의 유형 분포 보기 →</button>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역</div>
+  </section>
+
+  <!-- 화면 5. 통계 -->
+  <section id="screen-stats" class="screen">
+    <button id="btn-stats-back" class="btn-prev" aria-label="뒤로">← 뒤로</button>
+    <h2 id="stats-title" class="stats-title"></h2>
+    <div id="stats-empty" class="stats-empty">아직 통계 데이터가 충분하지 않아요 🌱<br>테스트를 완료하면 여기에 기록돼요.</div>
+    <div id="stats-list" class="stats-list"></div>
+    <div class="ad-slot" aria-hidden="true">광고 영역</div>
+  </section>
+
+  <!-- 화면 6. 유형 목록 -->
+  <section id="screen-types" class="screen">
+    <button id="btn-types-back" class="btn-prev" aria-label="뒤로">← 뒤로</button>
+    <h2 class="stats-title">16가지 유형</h2>
+    <div id="types-list" class="types-grid"></div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+  <div id="cookie-banner" class="cookie-banner">
+    <p>더 나은 서비스를 위해 쿠키를 사용해요.</p>
+    <button id="btn-cookie-ok" class="btn-cookie">확인</button>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
